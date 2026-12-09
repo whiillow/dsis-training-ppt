@@ -198,26 +198,33 @@ html, body {
 .sj-path-svg { display: block; width: 980px; height: 28px; overflow: visible; }
 .sj-track-line { stroke: var(--line); stroke-width: 2; fill: none; }
 .sj-active-line { stroke: var(--accent); stroke-width: 4; fill: none; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 550ms var(--ease); }
-.sj-nodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; margin-top: -28px; position: relative; z-index: 2; }
+.sj-nodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; align-items: start; margin-top: -28px; position: relative; z-index: 2; }
 .sj-node {
-  appearance: none; background: transparent; border: none; text-align: left; cursor: pointer;
-  padding: 0; font-family: var(--font-kr); color: var(--muted); transition: color 300ms var(--ease);
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+  appearance: none; -webkit-appearance: none; background: transparent; border: 0; margin: 0; padding: 0 12px;
+  text-align: center; cursor: pointer; font-family: var(--font-kr); color: var(--muted);
+  transition: color 300ms var(--ease);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
 }
 .sj-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .sj-dot {
-  width: 28px; height: 28px; border-radius: 2px; background: var(--paper); border: 2px solid var(--line);
-  display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
-  transition: border-color 300ms var(--ease), background-color 300ms var(--ease), transform 300ms var(--ease);
+  width: 28px; height: 28px; flex: 0 0 28px; border-radius: 2px; background: var(--paper); border: 2px solid var(--line);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+  transition: border-color 300ms var(--ease), background-color 300ms var(--ease), box-shadow 300ms var(--ease);
 }
 .sj-dot-inner { width: 10px; height: 10px; background: transparent; transition: background-color 300ms var(--ease); }
 .sj-node.passed .sj-dot { border-color: var(--ink); }
 .sj-node.passed .sj-dot-inner { background: var(--ink); }
 .sj-node.active { color: var(--ink); }
-.sj-node.active .sj-dot { border-color: var(--accent); background: var(--accent); transform: scale(1.12); }
+.sj-node.active .sj-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px rgba(250,84,0,0.18); }
 .sj-node.active .sj-dot-inner { background: var(--white); }
-.sj-step-num { font-family: var(--font-display); font-weight: 900; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
-.sj-step-label { font-size: 28px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+.sj-step-num {
+  font-family: var(--font-display); font-weight: 900; font-size: 48px; line-height: 52px; height: 52px;
+  font-variant-numeric: tabular-nums; margin: 0 0 10px; text-align: center; width: 100%;
+}
+.sj-step-label {
+  font-size: 27px; font-weight: 700; line-height: 1.35; min-height: 74px;
+  word-break: keep-all; text-align: center; width: 100%;
+}
 
 .sj-confirm {
   position: absolute; left: 120px; top: 760px; width: 980px; padding: 28px 36px;
@@ -451,7 +458,7 @@ html, body {
 
 /* Step 02: Barcode scanner laser beam aligned directly over UPC barcode */
 .s9-scan-box {
-  position: absolute; left: 13%; right: 13%; top: 67%; height: 19%; z-index: 3;
+  position: absolute; left: 16%; right: 16%; top: 54%; height: 17%; z-index: 3;
   border: 2.5px solid var(--accent); border-radius: 8px;
   background: rgba(250,84,0,0.06);
   opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease);
@@ -465,7 +472,7 @@ html, body {
 }
 @keyframes s9Laser { 0% { top: 10%; } 100% { top: 86%; } }
 .s9-scan-tag {
-  position: absolute; left: 50%; top: 89%; transform: translateX(-50%); z-index: 4;
+  position: absolute; left: 50%; top: 76%; transform: translateX(-50%); z-index: 4;
   background: #141413; color: #FFFFFF; font-family: var(--font-meta); font-size: 15px; font-weight: 600;
   padding: 7px 14px; border-radius: 4px; border: 1px solid var(--accent); white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity 300ms var(--ease);
@@ -972,23 +979,25 @@ html, body {
       <header class="s4-header">
         <div class="sj-kicker reveal d1">01 WHY &amp; WHAT · 04 / 12</div>
         <h2 class="sj-title reveal d2">NPOS와 SCORE</h2>
-        <p class="sj-sub reveal d2">매장에서 DSIS를 처리하는 두 가지 도구</p>
+        <p class="sj-sub reveal d2">NPOS로 전체 작업이 가능하고, SCORE는 고객 옆에서 바로 진행할 때 씁니다</p>
       </header>
       <div class="s4-body">
         <div class="s4-col reveal d2">
+          <div class="s4-col-num">COUNTER POS · 전체 작업 가능</div>
           <div class="s4-col-name">NPOS</div>
           <ul class="s4-list">
-            <li>결제 처리</li>
-            <li>주문 생성</li>
-            <li>전자저널 영수증 재발행</li>
+            <li>멤버 확인 · 배송지 조회 및 추가</li>
+            <li>제품 담기 · 멤버 링킹 · 쿠폰 적용</li>
+            <li>결제 처리 · 주문 생성 · 영수증 재발행</li>
           </ul>
         </div>
         <div class="s4-col score reveal d3">
+          <div class="s4-col-num">MOBILE · 플로어 응대</div>
           <div class="s4-col-name">SCORE</div>
           <ul class="s4-list">
-            <li>멤버 확인 및 배송지 확인</li>
-            <li>제품 담기 및 멤버 링킹</li>
-            <li>쿠폰(Only owned) · 최종 확인</li>
+            <li>고객 옆에서 바로 멤버·배송지 확인</li>
+            <li>실시간 제품 담기 및 멤버 링킹</li>
+            <li>쿠폰(Only owned) · 화면 함께 최종 확인</li>
           </ul>
         </div>
       </div>
@@ -1011,8 +1020,8 @@ html, body {
       </header>
       <div class="sj-flow-wrap reveal d3">
         <svg class="sj-path-svg" viewBox="0 0 980 28" aria-hidden="true">
-          <line class="sj-track-line" x1="14" y1="14" x2="767" y2="14"/>
-          <line class="sj-active-line" id="s5ActiveLine" x1="14" y1="14" x2="767" y2="14" pathLength="100"/>
+          <line class="sj-track-line" x1="122.5" y1="14" x2="857.5" y2="14"/>
+          <line class="sj-active-line" id="s5ActiveLine" x1="122.5" y1="14" x2="857.5" y2="14" pathLength="100"/>
         </svg>
         <div class="sj-nodes" id="s5Nodes" role="tablist" aria-label="전반 4단계">
           <button class="sj-node active" data-step="0" aria-current="step"><div class="sj-dot"><div class="sj-dot-inner"></div></div><div class="sj-step-num">01</div><div class="sj-step-label">멤버 확인</div></button>
@@ -1045,8 +1054,8 @@ html, body {
       </header>
       <div class="sj-flow-wrap reveal d3">
         <svg class="sj-path-svg" viewBox="0 0 980 28" aria-hidden="true">
-          <line class="sj-track-line" x1="14" y1="14" x2="767" y2="14"/>
-          <line class="sj-active-line" id="s6ActiveLine" x1="14" y1="14" x2="767" y2="14" pathLength="100"/>
+          <line class="sj-track-line" x1="122.5" y1="14" x2="857.5" y2="14"/>
+          <line class="sj-active-line" id="s6ActiveLine" x1="122.5" y1="14" x2="857.5" y2="14" pathLength="100"/>
         </svg>
         <div class="sj-nodes" id="s6Nodes" role="tablist" aria-label="후반 4단계">
           <button class="sj-node active" data-step="0" aria-current="step"><div class="sj-dot"><div class="sj-dot-inner"></div></div><div class="sj-step-num">05</div><div class="sj-step-label">배송지 추가</div></button>
@@ -1428,7 +1437,7 @@ html, body {
           <div class="s11-recap-card">
             <div class="s11-rc-num">01 · WHY &amp; WHAT</div>
             <div class="s11-rc-head">365일 온라인 연결</div>
-            <p class="s11-rc-desc">매장 품절을 주문으로 바꿉니다. NPOS(결제)와 SCORE(실행)로 모든 멤버에게 제공합니다.</p>
+            <p class="s11-rc-desc">매장 품절을 주문으로 바꿉니다. NPOS로 전체 처리하고, SCORE로 플로어에서 바로 응대합니다.</p>
           </div>
           <div class="s11-recap-card">
             <div class="s11-rc-num">02 · HOW 1–8</div>
@@ -1507,7 +1516,7 @@ html, body {
     '01 표지 (30초): 매장에서 가장 많이 듣는 "사이즈 없어요"를 DSIS로 구매 경험으로 바꾸는 12분 실무 교육입니다.',
     '02 WHY (45초): BEFORE/AFTER 토글을 눌러 매장 재고 한계와 DSIS 연결 후 차이를 보여줍니다.',
     '03 WHAT (45초): O2O는 온라인과 오프라인을 연결해 365일 모든 NIKE MEMBER에게 확장된 쇼핑 경험을 제공합니다.',
-    '04 NPOS와 SCORE (1분): NPOS는 결제·주문·전자저널, SCORE는 멤버 확인부터 최종 확인까지 실행 도구입니다.',
+    '04 NPOS와 SCORE (1분): NPOS에서 멤버 확인부터 결제·재발행까지 전체 작업이 가능하며, SCORE는 플로어에서 고객 옆에서 바로 진행할 때 사용합니다.',
     '05 HOW 1-4 (1분 15초): 시작 전 장바구니 비우기 확인. →키로 01 멤버 확인→02 배송지→03 제품 담기→04 링킹 순서 시연.',
     '06 HOW 5-8 (1분 15초): 05 배송지 추가→06 Only owned 쿠폰→07 배송지 적용→08 최종 확인. 08단계 멘트를 소리 내어 읽습니다.',
     '07 결제 전 이슈 (1분 30초): 배송지 오류 ★★, 판매 불가(선발매·SNKRS) ★★★, 보이드 ★★, 반품(교환 불가) ★ 순서로 짚어줍니다.',
