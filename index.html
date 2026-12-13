@@ -1637,10 +1637,21 @@ html, body {
   height: 13px; flex: 1; background: #FFFFFF; border-radius: 3px;
   border-bottom: 2px solid #CCCCCC;
   box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+  transition: transform 110ms var(--ease), background-color 110ms var(--ease), border-bottom-width 110ms var(--ease), box-shadow 110ms var(--ease);
 }
 .pc3d-k.w2 { flex: 1.9; }
 .pc3d-k.sp { flex: 5.2; }
 .pc3d-k.accent { background: #FA5400; border-bottom-color: #C44000; }
+.pc3d-k.down {
+  transform: translateY(2.5px);
+  border-bottom-width: 0px;
+  background: #E8E8E8;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.18);
+}
+.pc3d-k.accent.down {
+  background: #FF6A1A;
+  box-shadow: 0 0 14px rgba(250, 84, 0, 0.7), inset 0 1px 2px rgba(0,0,0,0.2);
+}
 
 .pc3d-mouse {
   width: 58px; height: 74px;
@@ -1648,19 +1659,51 @@ html, body {
   background: linear-gradient(145deg, #FFFFFF 0%, #E8E8E8 65%, #D2D2D2 100%);
   border: 1px solid #CCCCCC;
   position: relative;
-  transform: perspective(700px) rotateX(22deg);
+  transform: perspective(700px) rotateX(22deg) translate(0px, 0px);
   box-shadow:
     inset 0 2px 0 rgba(255,255,255,0.95),
     4px 6px 0 #C0C0C0,
     8px 16px 22px rgba(17,17,17,0.15);
+  transition: transform 620ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms var(--ease);
+  overflow: hidden;
 }
 .pc3d-mouse::before {
   content: ""; position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
-  width: 6px; height: 14px; border-radius: 3px; background: #9C9A8E;
+  width: 6px; height: 14px; border-radius: 3px; background: #9C9A8E; z-index: 3;
 }
 .pc3d-mouse::after {
   content: ""; position: absolute; left: 8px; right: 8px; top: 32px;
-  height: 1px; background: rgba(20,20,19,0.10);
+  height: 1px; background: rgba(17,17,17,0.10); z-index: 3;
+}
+.pc3d-mouse-lbtn {
+  position: absolute; left: 0; top: 0; width: 50%; height: 32px;
+  border-radius: 28px 0 0 0;
+  background: transparent;
+  transition: background-color 140ms var(--ease);
+  z-index: 2;
+}
+.pc3d-mouse.clicking .pc3d-mouse-lbtn {
+  background: rgba(250, 84, 0, 0.34);
+}
+.pc3d-mouse.clicking {
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.95),
+    3px 4px 0 #BDBDBD,
+    0 0 18px rgba(250, 84, 0, 0.32),
+    6px 12px 18px rgba(17,17,17,0.16);
+}
+/* Synchronized OS pointer cursor inside monitor */
+.pay-cursor {
+  position: absolute; left: 72%; top: 68%; z-index: 28; pointer-events: none;
+  width: 24px; height: 24px;
+  transition: left 620ms cubic-bezier(.22, 1, .36, 1), top 620ms cubic-bezier(.22, 1, .36, 1), transform 130ms var(--ease), opacity 300ms;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+}
+.pay-cursor.clicking { transform: scale(0.82); }
+.pm-cta-btn { transition: transform 140ms var(--ease), box-shadow 140ms var(--ease); }
+.pm-cta-btn.pressed {
+  transform: scale(0.93) !important;
+  box-shadow: 0 3px 10px rgba(250, 84, 0, 0.65) !important;
 }
 
 /* ================= LIVE DSIS PAYMENT CHECKOUT MOTION INSIDE MONITOR ================= */
@@ -1770,11 +1813,6 @@ html, body {
   background: #FA5400; color: #FFFFFF; font-size: 17px; font-weight: 800;
   padding: 13px 34px; border-radius: 999px;
   box-shadow: 0 8px 24px rgba(250, 84, 0, 0.42);
-}
-.pay-canvas[data-pay="0"] .pm-cta-btn { animation: ctaPress 1.6s ease-in-out infinite; }
-@keyframes ctaPress {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(0.95); box-shadow: 0 4px 12px rgba(250, 84, 0, 0.55); }
 }
 
 /* Stage 1: 3D Credit Card Tap onto Terminal + NFC waves */
@@ -1993,7 +2031,7 @@ html, body {
                           <div class="pm-cart-line"><span>온라인 재고 상태</span><span class="pm-pill-green">재고 있음</span></div>
                           <div class="pm-cart-line"><span>배송지 확인</span><strong style="color:#FFFFFF;">고객 주소 입력 완료</strong></div>
                         </div>
-                        <div class="pm-cta-btn">₩149,000 결제하기 →</div>
+                        <div class="pm-cta-btn" id="payCtaBtn">₩149,000 결제하기 →</div>
                       </div>
 
                       <!-- Stage 1: Card Tap & Reading -->
@@ -2045,6 +2083,10 @@ html, body {
                       </div>
                     </div>
                   </div>
+                  <!-- Synchronized on-screen pointer cursor -->
+                  <svg class="pay-cursor" id="payCursor" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 2.5 L4 19.5 L8.6 15.2 L12.2 21.5 L15.0 19.9 L11.4 13.8 L17.6 13.8 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
                 </div>
               </div>
               <div class="pc3d-chin">
@@ -2059,14 +2101,14 @@ html, body {
             <div class="pc3d-stand-neck" aria-hidden="true"></div>
             <div class="pc3d-stand-base" aria-hidden="true"></div>
 
-            <!-- 3D Keyboard & Mouse -->
+            <!-- 3D Keyboard & Mouse (Synchronized hardware input animation!) -->
             <div class="pc3d-desk-row" aria-hidden="true">
-              <div class="pc3d-keyboard">
+              <div class="pc3d-keyboard" id="pc3dKeyboard">
                 <div class="pc3d-krow"><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k w2"></div></div>
-                <div class="pc3d-krow"><div class="pc3d-k w2"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k w2 accent"></div></div>
-                <div class="pc3d-krow"><div class="pc3d-k w2"></div><div class="pc3d-k"></div><div class="pc3d-k sp"></div><div class="pc3d-k"></div><div class="pc3d-k w2"></div></div>
+                <div class="pc3d-krow"><div class="pc3d-k w2"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k w2 accent" id="pc3dEnterKey"></div></div>
+                <div class="pc3d-krow"><div class="pc3d-k w2"></div><div class="pc3d-k"></div><div class="pc3d-k sp" id="pc3dSpaceKey"></div><div class="pc3d-k"></div><div class="pc3d-k w2"></div></div>
               </div>
-              <div class="pc3d-mouse"></div>
+              <div class="pc3d-mouse" id="pc3dMouse"><div class="pc3d-mouse-lbtn"></div></div>
             </div>
           </div>
         </div>
@@ -3085,32 +3127,111 @@ html, body {
     btn.addEventListener('click', () => showSlide(Number(btn.dataset.jump)));
   });
 
-  // Slide 01 Live DSIS Payment Checkout Motion Graphic (static 3D computer — no mouse tilt)
+  // Slide 01 Choreographed 3D Hardware (Keyboard + Mouse) -> Monitor Screen Payment Motion
   const payCanvas = document.getElementById('payCanvas');
   const payPills = Array.from(document.querySelectorAll('#payStepNav .pay-step-pill'));
+  const payCursor = document.getElementById('payCursor');
+  const payCtaBtn = document.getElementById('payCtaBtn');
+  const pc3dMouse = document.getElementById('pc3dMouse');
+  const pc3dKeys = Array.from(document.querySelectorAll('#pc3dKeyboard .pc3d-k'));
+  const pc3dEnterKey = document.getElementById('pc3dEnterKey');
+  const pc3dSpaceKey = document.getElementById('pc3dSpaceKey');
   let payStage = 0;
-  let payTimer = null;
+  let payStepTimers = [];
+
+  function clearPayTimers() {
+    payStepTimers.forEach(t => clearTimeout(t));
+    payStepTimers = [];
+  }
+  function schedulePay(fn, ms) {
+    const t = setTimeout(fn, ms);
+    payStepTimers.push(t);
+  }
+  function pressKey(el, dur = 160) {
+    if (!el) return;
+    el.classList.add('down');
+    schedulePay(() => el.classList.remove('down'), dur);
+  }
+  function typeBurst(indices, startMs = 0, gap = 115) {
+    indices.forEach((kIdx, i) => {
+      schedulePay(() => pressKey(pc3dKeys[kIdx % pc3dKeys.length], 130), startMs + i * gap);
+    });
+  }
+  function moveMouseAndCursor(curLeft, curTop, mouseDx, mouseDy) {
+    if (payCursor) {
+      payCursor.style.left = curLeft;
+      payCursor.style.top = curTop;
+    }
+    if (pc3dMouse) {
+      pc3dMouse.style.transform = `perspective(700px) rotateX(22deg) translate(${mouseDx}px, ${mouseDy}px)`;
+    }
+  }
+  function clickMouse(onClick) {
+    if (pc3dMouse) pc3dMouse.classList.add('clicking');
+    if (payCursor) payCursor.classList.add('clicking');
+    if (onClick) onClick();
+    schedulePay(() => {
+      if (pc3dMouse) pc3dMouse.classList.remove('clicking');
+      if (payCursor) payCursor.classList.remove('clicking');
+    }, 200);
+  }
 
   function setPayStage(idx) {
     payStage = ((idx % 4) + 4) % 4;
     if (payCanvas) payCanvas.dataset.pay = String(payStage);
     payPills.forEach((p, i) => p.classList.toggle('on', i === payStage));
   }
-  function startPayLoop() {
-    if (payTimer) clearInterval(payTimer);
+
+  function runPayChoreography() {
+    clearPayTimers();
     if (reduceMotion) { setPayStage(1); return; }
-    payTimer = setInterval(() => {
-      if (cur === 0) setPayStage(payStage + 1);
-    }, 2800);
+
+    if (cur !== 0) {
+      schedulePay(runPayChoreography, 600);
+      return;
+    }
+
+    if (payStage === 0) {
+      // Stage 0: Type brief confirmation -> Glide mouse onto '결제하기' CTA -> Click -> Advance to Stage 1
+      moveMouseAndCursor('54%', '46%', -10, -6);
+      typeBurst([3, 7, 14, 5, 18], 380, 120);
+      schedulePay(() => moveMouseAndCursor('68%', '70%', 12, 8), 1150);
+      schedulePay(() => {
+        clickMouse(() => {
+          if (payCtaBtn) {
+            payCtaBtn.classList.add('pressed');
+            schedulePay(() => payCtaBtn.classList.remove('pressed'), 210);
+          }
+        });
+      }, 1920);
+      schedulePay(() => { setPayStage(1); runPayChoreography(); }, 2220);
+    } else if (payStage === 1) {
+      // Stage 1: Card taps reader -> Move mouse aside -> Press Orange Enter Key -> Advance to Stage 2
+      moveMouseAndCursor('82%', '56%', 16, 0);
+      schedulePay(() => pressKey(pc3dEnterKey, 240), 2250);
+      schedulePay(() => { setPayStage(2); runPayChoreography(); }, 2520);
+    } else if (payStage === 2) {
+      // Stage 2: Approved checkmark -> Mouse glides up to '04 배송' pill -> Click -> Advance to Stage 3
+      schedulePay(() => moveMouseAndCursor('91%', '6%', 20, -14), 1300);
+      schedulePay(() => clickMouse(), 2050);
+      schedulePay(() => { setPayStage(3); runPayChoreography(); }, 2320);
+    } else {
+      // Stage 3: Delivery box arrives -> Mouse rests -> Space/Enter press -> Loop cleanly to Stage 0
+      schedulePay(() => moveMouseAndCursor('66%', '62%', 6, 4), 700);
+      schedulePay(() => pressKey(pc3dSpaceKey, 220), 2550);
+      schedulePay(() => { setPayStage(0); runPayChoreography(); }, 2840);
+    }
   }
+
   payPills.forEach(btn => {
     btn.addEventListener('click', () => {
+      clickMouse();
       setPayStage(Number(btn.dataset.pstep));
-      startPayLoop();
+      runPayChoreography();
     });
   });
   setPayStage(0);
-  startPayLoop();
+  runPayChoreography();
 
   applyHash();
 })();
