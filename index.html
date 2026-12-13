@@ -1118,6 +1118,377 @@ html, body {
 .s1-swoosh { width: 96px !important; }
 .s13-swoosh { width: 380px !important; margin-bottom: 32px !important; }
 
+/* ================= SLIDE 01 RIGHT: STATIC 3D DESKTOP COMPUTER + LIVE DSIS PAYMENT MOTION ================= */
+.s1-v-right {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; height: 100%;
+  perspective: 1800px;
+}
+.pc3d-scene {
+  position: relative;
+  width: 820px;
+  display: flex; flex-direction: column; align-items: center;
+  /* Fixed, sculpted 3D studio angle — zero movement on mouse hover */
+  transform: rotateY(-7deg) rotateX(2.5deg);
+  transform-style: preserve-3d;
+}
+.pc3d-desk-shadow {
+  position: absolute; left: 40px; right: 20px; bottom: -18px; height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20,20,19,0.22) 0%, rgba(20,20,19,0.08) 55%, rgba(20,20,19,0) 78%);
+  pointer-events: none;
+}
+
+/* 3D Sculpted All-in-One Desktop Monitor */
+.pc3d-monitor {
+  position: relative;
+  width: 780px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #F6F5EE 0%, #E7E5D9 58%, #D9D6C8 100%);
+  padding: 14px 14px 0 14px;
+  border: 1px solid #CFCBB9;
+  /* Crisp 3D extruded right/bottom thickness + studio ambient shadow */
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.92),
+    inset 2px 0 0 rgba(255,255,255,0.6),
+    5px 4px 0 #D5D2C3,
+    10px 8px 0 #C5C2B2,
+    14px 12px 0 #B5B2A2,
+    24px 30px 54px rgba(20,20,19,0.20),
+    8px 12px 20px rgba(20,20,19,0.10);
+}
+.pc3d-bezel {
+  position: relative;
+  width: 100%;
+  height: 448px;
+  background: #121316;
+  border-radius: 14px 14px 6px 6px;
+  padding: 18px 16px 14px;
+  box-shadow: inset 0 4px 14px rgba(0,0,0,0.8);
+  overflow: hidden;
+}
+/* Webcam dot */
+.pc3d-cam {
+  position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #2A2D33; border: 1px solid #3C4048;
+  box-shadow: inset 0 1px 2px #000;
+}
+/* Subtle studio screen glass reflection */
+.pc3d-glare {
+  position: absolute; inset: 0; pointer-events: none; z-index: 20;
+  background: linear-gradient(118deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 34%, transparent 34.5%, transparent 100%);
+}
+/* Aluminum lower monitor chin */
+.pc3d-chin {
+  height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.pc3d-chin-swoosh { width: 42px; height: auto; fill: #2B2B28; opacity: 0.78; }
+.pc3d-led {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+}
+
+/* 3D Sculpted Aluminum Stand Neck + Weighted Base */
+.pc3d-stand-neck {
+  position: relative;
+  width: 126px; height: 82px;
+  background: linear-gradient(90deg, #B5B2A5 0%, #E5E3D8 26%, #F5F4EC 52%, #CFCBC0 82%, #A6A396 100%);
+  clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+  box-shadow: inset 0 16px 18px rgba(20,20,19,0.22);
+  margin-top: -1px;
+  z-index: 1;
+}
+.pc3d-stand-base {
+  position: relative;
+  width: 286px; height: 22px;
+  margin-top: -4px;
+  border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(180deg, #F0EFE6 0%, #DCD9CB 70%, #C6C3B4 100%);
+  border: 1px solid #C8C4B4;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.9),
+    4px 5px 0 #B6B3A4,
+    0 14px 26px rgba(20,20,19,0.18);
+  z-index: 2;
+}
+
+/* Desk peripherals: 3D Keyboard + 3D Mouse */
+.pc3d-desk-row {
+  margin-top: 22px;
+  display: flex; align-items: flex-end; justify-content: center; gap: 26px;
+  width: 720px;
+}
+.pc3d-keyboard {
+  width: 530px; height: 78px;
+  background: linear-gradient(180deg, #F3F1E8 0%, #E0DDD0 100%);
+  border-radius: 10px 10px 12px 12px;
+  border: 1px solid #CFCBB9;
+  padding: 11px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  transform: perspective(700px) rotateX(26deg);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.9),
+    4px 6px 0 #C5C2B2,
+    6px 9px 0 #B3B0A0,
+    10px 18px 26px rgba(20,20,19,0.15);
+}
+.pc3d-krow { display: flex; gap: 5px; justify-content: center; }
+.pc3d-k {
+  height: 13px; flex: 1; background: #FDFCF7; border-radius: 3px;
+  border-bottom: 2px solid #C8C5B6;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+}
+.pc3d-k.w2 { flex: 1.9; }
+.pc3d-k.sp { flex: 5.2; }
+.pc3d-k.accent { background: #FA5400; border-bottom-color: #C44000; }
+
+.pc3d-mouse {
+  width: 58px; height: 74px;
+  border-radius: 29px 29px 26px 26px;
+  background: linear-gradient(145deg, #F8F7F0 0%, #E3E0D3 65%, #CECBBC 100%);
+  border: 1px solid #C9C6B6;
+  position: relative;
+  transform: perspective(700px) rotateX(22deg);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.92),
+    4px 6px 0 #BDBAA9,
+    8px 16px 22px rgba(20,20,19,0.16);
+}
+.pc3d-mouse::before {
+  content: ""; position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  width: 6px; height: 14px; border-radius: 3px; background: #9C9A8E;
+}
+.pc3d-mouse::after {
+  content: ""; position: absolute; left: 8px; right: 8px; top: 32px;
+  height: 1px; background: rgba(20,20,19,0.10);
+}
+
+/* ================= LIVE DSIS PAYMENT CHECKOUT MOTION INSIDE MONITOR ================= */
+.pc3d-screen {
+  position: relative; width: 100%; height: 100%;
+  background: #17191D; border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column;
+  font-family: var(--font-kr); color: #F5F4EB;
+}
+.pay-topbar {
+  height: 44px; padding: 0 18px;
+  background: #111317; border-bottom: 1px solid #262A32;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.pay-brand {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-meta); font-size: 13px; font-weight: 600; color: #E5E7EB; letter-spacing: 0.05em;
+}
+.pay-live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #FA5400;
+  box-shadow: 0 0 8px rgba(250, 84, 0, 0.85);
+}
+.pay-steps-nav { display: flex; align-items: center; gap: 6px; }
+.pay-step-pill {
+  appearance: none; border: 1px solid #2C303A; background: #1A1D24; color: #888D98;
+  font-family: var(--font-kr); font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  transition: all 280ms var(--ease);
+}
+.pay-step-pill.on {
+  background: #FA5400; border-color: #FA5400; color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(250, 84, 0, 0.45);
+}
+
+.pay-body {
+  flex: 1; display: grid; grid-template-columns: 242px 1fr;
+  overflow: hidden;
+}
+/* Left persistent order summary */
+.pay-summary {
+  background: #1C1F26; border-right: 1px solid #2A2E37;
+  padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.pay-prod-card {
+  background: #242832; border: 1px solid #323744; border-radius: 12px;
+  padding: 14px; text-align: center;
+}
+.pay-prod-card svg { width: 136px; height: auto; display: block; margin: 0 auto 8px; }
+.pay-prod-name { font-size: 15px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.01em; }
+.pay-prod-meta { font-family: var(--font-meta); font-size: 12px; color: #A1A6B2; margin-top: 4px; }
+.pay-rows { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+.pay-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; color: #9FA4B0;
+}
+.pay-row strong { color: #FFFFFF; font-weight: 700; }
+.pay-row .ok { color: #4ADE80; font-weight: 700; }
+.pay-total {
+  border-top: 1px solid #313643; padding-top: 12px; margin-top: 10px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.pay-total span { font-size: 13px; color: #A1A6B2; font-weight: 600; }
+.pay-total strong { font-family: var(--font-display); font-size: 32px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.01em; }
+
+/* Right animated payment motion canvas */
+.pay-canvas {
+  position: relative; background: radial-gradient(circle at 50% 42%, #232732 0%, #16181E 75%);
+  overflow: hidden;
+}
+.pay-stage {
+  position: absolute; inset: 0; padding: 24px 28px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  opacity: 0; transform: translateY(14px) scale(0.97); pointer-events: none;
+  transition: opacity 420ms var(--ease), transform 420ms var(--ease);
+}
+.pay-canvas[data-pay="0"] .pay-stage[data-s="0"],
+.pay-canvas[data-pay="1"] .pay-stage[data-s="1"],
+.pay-canvas[data-pay="2"] .pay-stage[data-s="2"],
+.pay-canvas[data-pay="3"] .pay-stage[data-s="3"] {
+  opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+}
+.pay-st-tag {
+  font-family: var(--font-meta); font-size: 12px; font-weight: 600;
+  color: #FA5400; letter-spacing: 0.1em; margin-bottom: 10px;
+}
+.pay-st-title { font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; }
+.pay-st-sub { font-size: 14px; color: #9DA3B0; margin-top: 6px; line-height: 1.45; }
+
+/* Stage 0: Cart ready & Pay button press */
+.pm-cart-box {
+  width: 100%; max-width: 360px; background: #222630; border: 1px solid #353B49;
+  border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; text-align: left;
+}
+.pm-cart-line {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid #2E3340; font-size: 14px; color: #D4D7DF;
+}
+.pm-cart-line:last-child { border-bottom: none; }
+.pm-pill-green { background: rgba(74,222,128,0.16); color: #4ADE80; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.pm-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: #FA5400; color: #FFFFFF; font-size: 17px; font-weight: 800;
+  padding: 13px 34px; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(250, 84, 0, 0.42);
+}
+.pay-canvas[data-pay="0"] .pm-cta-btn { animation: ctaPress 1.6s ease-in-out infinite; }
+@keyframes ctaPress {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.95); box-shadow: 0 4px 12px rgba(250, 84, 0, 0.55); }
+}
+
+/* Stage 1: 3D Credit Card Tap onto Terminal + NFC waves */
+.pm-tap-stage {
+  position: relative; width: 340px; height: 196px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pm-reader {
+  position: absolute; right: 22px; bottom: 18px;
+  width: 112px; height: 142px; border-radius: 16px;
+  background: linear-gradient(160deg, #2D323E 0%, #1A1D24 100%);
+  border: 2px solid #404656;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.45);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 14px 10px;
+}
+.pm-reader-bar { width: 52px; height: 5px; border-radius: 3px; background: #FA5400; box-shadow: 0 0 10px #FA5400; }
+.pm-reader-screen {
+  width: 84px; height: 54px; border-radius: 8px; background: #0E1014; border: 1px solid #353B48;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-meta); font-size: 11px; color: #4ADE80;
+}
+.pm-reader-slot { width: 64px; height: 5px; border-radius: 3px; background: #0B0C0F; }
+.pm-waves {
+  position: absolute; right: 98px; top: 48px; width: 52px; height: 52px;
+}
+.pm-waves span {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2.5px solid #FA5400; opacity: 0;
+}
+.pay-canvas[data-pay="1"] .pm-waves span:nth-child(1) { animation: nfcWave 1.5s ease-out infinite; }
+.pay-canvas[data-pay="1"] .pm-waves span:nth-child(2) { animation: nfcWave 1.5s ease-out 0.45s infinite; }
+@keyframes nfcWave {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.pm-card {
+  position: absolute; left: 16px; top: 28px; z-index: 4;
+  width: 204px; height: 122px; border-radius: 12px;
+  background: linear-gradient(135deg, #2A2A28 0%, #141413 55%, #FA5400 165%);
+  border: 1px solid rgba(255,255,255,0.22);
+  padding: 14px 16px; text-align: left;
+  box-shadow: 0 18px 34px rgba(0,0,0,0.52);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.pay-canvas[data-pay="1"] .pm-card { animation: cardTap 2.1s cubic-bezier(.22,1,.36,1) infinite; }
+@keyframes cardTap {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  45%, 62% { transform: translate(42px, 6px) rotate(1deg); }
+}
+.pm-chip {
+  width: 30px; height: 22px; border-radius: 5px;
+  background: linear-gradient(135deg, #FDE68A, #D97706);
+  border: 1px solid rgba(0,0,0,0.2);
+}
+.pm-card-num { font-family: var(--font-meta); font-size: 11px; letter-spacing: 0.08em; white-space: nowrap; color: rgba(255,255,255,0.88); }
+.pm-card-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-meta); font-size: 10px; color: #A1A6B2; }
+
+/* Stage 2: Approved Checkmark + Receipt */
+.pm-check-ring {
+  width: 106px; height: 106px; border-radius: 50%;
+  background: rgba(74, 222, 128, 0.14); border: 3px solid #4ADE80;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 0 32px rgba(74, 222, 128, 0.30);
+}
+.pm-check-ring svg { width: 54px; height: 54px; }
+.pm-check-path { stroke-dasharray: 80; stroke-dashoffset: 80; }
+.pay-canvas[data-pay="2"] .pm-check-path { animation: drawCheck 0.7s var(--ease) 120ms forwards; }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+.pm-receipt-pill {
+  margin-top: 14px; display: inline-flex; align-items: center; gap: 10px;
+  background: #232833; border: 1px solid #353C4B; border-radius: 8px;
+  padding: 9px 16px; font-family: var(--font-meta); font-size: 13px; color: #E5E7EB;
+}
+.pm-receipt-pill strong { color: #4ADE80; }
+
+/* Stage 3: Free Delivery Box Glide */
+.pm-ship-track {
+  position: relative; width: 350px; height: 118px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+}
+.pm-ship-line {
+  position: absolute; left: 48px; right: 48px; top: 58px; height: 4px;
+  background: #2E3340; border-radius: 2px; overflow: hidden;
+}
+.pm-ship-fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, #FA5400, #FB923C);
+}
+.pay-canvas[data-pay="3"] .pm-ship-fill { animation: shipFill 1.8s var(--ease) forwards; }
+@keyframes shipFill { to { width: 100%; } }
+.pm-ship-node {
+  position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: #C5C9D3;
+}
+.pm-ship-dot {
+  width: 24px; height: 24px; border-radius: 50%; background: #1D2028; border: 3px solid #FA5400;
+}
+.pm-ship-box {
+  position: absolute; left: 56px; top: 12px; z-index: 3;
+  width: 56px; height: 34px; border-radius: 5px;
+  background: #FA5400; border: 2px solid #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(250, 84, 0, 0.45);
+}
+.pm-ship-box svg { width: 32px; fill: #FFFFFF; }
+.pay-canvas[data-pay="3"] .pm-ship-box { animation: shipMove 1.8s var(--ease) forwards; }
+@keyframes shipMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(182px); }
+}
+
 /* Slide 9 (Finale): Slow Swoosh fade-in -> 3s pause -> Slow '감사합니다' fade-in */
 .s13 .s13-swoosh {
   opacity: 0;
@@ -1175,41 +1546,132 @@ html, body {
         </div>
 
         <div class="s1-v-right reveal d3">
-          <div class="v-hardware-wrap" id="vHardware">
-            <div class="v-floor-shadow" aria-hidden="true"></div>
-            <div class="v-chassis">
-              <div class="v-crt-bezel">
-                <div class="v-crt-screen">
-                  <div class="v-crt-side" id="vSideList">
-                    <div class="v-side-item on"><span class="v-dot" style="background:#3B82F6;"></span><span>01 Why</span></div>
-                    <div class="v-side-item"><span class="v-dot" style="background:#FA5400;"></span><span>02 How</span></div>
-                    <div class="v-side-item"><span class="v-dot" style="background:#EAB308;"></span><span>03 Issue</span></div>
-                    <div class="v-side-item"><span class="v-dot" style="background:#22C55E;"></span><span>04 Policy</span></div>
+          <div class="pc3d-scene" aria-label="DSIS 결제 프로세스 3D 컴퓨터 화면">
+            <div class="pc3d-desk-shadow" aria-hidden="true"></div>
+
+            <!-- 3D Sculpted Desktop Monitor -->
+            <div class="pc3d-monitor">
+              <div class="pc3d-bezel">
+                <div class="pc3d-cam" aria-hidden="true"></div>
+                <div class="pc3d-glare" aria-hidden="true"></div>
+                <div class="pc3d-screen">
+                  <div class="pay-topbar">
+                    <div class="pay-brand">
+                      <span class="pay-live-dot"></span>
+                      <span>NIKE DSIS · NPOS CHECKOUT</span>
+                    </div>
+                    <div class="pay-steps-nav" id="payStepNav">
+                      <button type="button" class="pay-step-pill on" data-pstep="0">01 담기</button>
+                      <button type="button" class="pay-step-pill" data-pstep="1">02 결제</button>
+                      <button type="button" class="pay-step-pill" data-pstep="2">03 승인</button>
+                      <button type="button" class="pay-step-pill" data-pstep="3">04 배송</button>
+                    </div>
                   </div>
-                  <div class="v-crt-main">
-                    <div class="v-crt-top"><span>DSIS OS 1.0</span><span>OWNED</span></div>
-                    <div class="v-win">
-                      <div class="v-win-bar"><span>Field_Script.txt</span><span>[x]</span></div>
-                      <div class="v-win-body"><span id="vTypedText"></span><span class="v-cursor"></span></div>
+                  <div class="pay-body">
+                    <aside class="pay-summary">
+                      <div>
+                        <div class="pay-prod-card">
+                          <svg viewBox="0 0 220 100" fill="none" aria-hidden="true">
+                            <path d="M16 74 C36 74 56 50 74 28 L112 44 C140 54 174 52 198 34 C206 48 208 68 200 80 L24 80 C16 80 12 77 16 74 Z" fill="#F5F4EB" stroke="#141413" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M72 58 C106 64 146 52 182 38" stroke="#FA5400" stroke-width="6" stroke-linecap="round"/>
+                          </svg>
+                          <div class="pay-prod-name">AIR FORCE 1 '07</div>
+                          <div class="pay-prod-meta">270mm · 온라인 재고</div>
+                        </div>
+                        <div class="pay-rows">
+                          <div class="pay-row"><span>멤버 링킹</span><strong class="ok">NIKE MEMBER ✓</strong></div>
+                          <div class="pay-row"><span>배송 방법</span><strong>무료배송 (택배)</strong></div>
+                          <div class="pay-row"><span>결제 수단</span><strong>신용카드 (IC)</strong></div>
+                        </div>
+                      </div>
+                      <div class="pay-total">
+                        <span>결제 금액</span>
+                        <strong>₩149,000</strong>
+                      </div>
+                    </aside>
+
+                    <div class="pay-canvas" id="payCanvas" data-pay="0">
+                      <!-- Stage 0: Order Ready -->
+                      <div class="pay-stage" data-s="0">
+                        <div class="pay-st-tag">STEP 01 · ORDER READY</div>
+                        <div class="pm-cart-box">
+                          <div class="pm-cart-line"><span>온라인 재고 상태</span><span class="pm-pill-green">재고 있음</span></div>
+                          <div class="pm-cart-line"><span>배송지 확인</span><strong style="color:#FFFFFF;">고객 주소 입력 완료</strong></div>
+                        </div>
+                        <div class="pm-cta-btn">₩149,000 결제하기 →</div>
+                      </div>
+
+                      <!-- Stage 1: Card Tap & Reading -->
+                      <div class="pay-stage" data-s="1">
+                        <div class="pay-st-tag">STEP 02 · CARD PAYMENT</div>
+                        <div class="pm-tap-stage">
+                          <div class="pm-card">
+                            <div class="pm-chip"></div>
+                            <div class="pm-card-num">4327 •••• •••• 8519</div>
+                            <div class="pm-card-foot"><span>NIKE MEMBER CARD</span><span>IC / NFC</span></div>
+                          </div>
+                          <div class="pm-waves" aria-hidden="true"><span></span><span></span></div>
+                          <div class="pm-reader">
+                            <div class="pm-reader-bar"></div>
+                            <div class="pm-reader-screen"><span>CARD READ</span><strong>₩149,000</strong></div>
+                            <div class="pm-reader-slot"></div>
+                          </div>
+                        </div>
+                        <div class="pay-st-title">신용카드 결제 진행 중</div>
+                        <p class="pay-st-sub">리더기에 카드를 읽히고 승인을 요청합니다</p>
+                      </div>
+
+                      <!-- Stage 2: Approved -->
+                      <div class="pay-stage" data-s="2">
+                        <div class="pay-st-tag">STEP 03 · APPROVED</div>
+                        <div class="pm-check-ring">
+                          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                            <path class="pm-check-path" d="M14 31 L25 42 L46 20" stroke="#4ADE80" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                        <div class="pay-st-title">결제 승인 완료</div>
+                        <p class="pay-st-sub">나이키 영수증 및 환불 안내 영수증이 발급됩니다</p>
+                        <div class="pm-receipt-pill"><span>승인번호 85620577</span><strong>₩149,000</strong></div>
+                      </div>
+
+                      <!-- Stage 3: Delivery Dispatch -->
+                      <div class="pay-stage" data-s="3">
+                        <div class="pay-st-tag">STEP 04 · FREE DELIVERY</div>
+                        <div class="pm-ship-track">
+                          <div class="pm-ship-line"><div class="pm-ship-fill"></div></div>
+                          <div class="pm-ship-box" aria-hidden="true">
+                            <svg viewBox="0 0 192.756 192.756"><path d="M42.741 71.477c-9.881 11.604-19.355 25.994-19.45 36.75-.037 4.047 1.255 7.58 4.354 10.256 4.46 3.854 9.374 5.213 14.264 5.221 7.146.01 14.242-2.873 19.798-5.096 9.357-3.742 112.79-48.659 112.79-48.659.998-.5.811-1.123-.438-.812-.504.126-112.603 30.505-112.603 30.505-2.167.59-4.432.893-6.649.893-8.795 0-16.618-4.828-16.551-15.136.026-4.017 1.252-8.765 4.485-13.922z"/></svg>
+                          </div>
+                          <div class="pm-ship-node"><div class="pm-ship-dot"></div><span>매장 DSIS 주문</span></div>
+                          <div class="pm-ship-node"><div class="pm-ship-dot"></div><span>고객 집 앞 도착</span></div>
+                        </div>
+                        <div class="pay-st-title">온라인 재고 무료배송 출발</div>
+                        <p class="pay-st-sub">매장에 없던 사이즈를 집으로 바로 보내드립니다</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="v-slot" aria-hidden="true"></div>
-              <div class="v-sticker-dot" aria-hidden="true">O2O</div>
-              <div class="v-sticker-swoosh" aria-hidden="true">
-                <svg viewBox="0 0 192.756 192.756"><path d="M42.741 71.477c-9.881 11.604-19.355 25.994-19.45 36.75-.037 4.047 1.255 7.58 4.354 10.256 4.46 3.854 9.374 5.213 14.264 5.221 7.146.01 14.242-2.873 19.798-5.096 9.357-3.742 112.79-48.659 112.79-48.659.998-.5.811-1.123-.438-.812-.504.126-112.603 30.505-112.603 30.505-2.167.59-4.432.893-6.649.893-8.795 0-16.618-4.828-16.551-15.136.026-4.017 1.252-8.765 4.485-13.922z"/></svg>
-              </div>
-              <div class="v-sticker-tag" aria-hidden="true">DSIS READY</div>
-              <div class="v-grille" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
+              <div class="pc3d-chin">
+                <svg class="pc3d-chin-swoosh" viewBox="0 0 192.756 192.756" aria-hidden="true">
+                  <path d="M42.741 71.477c-9.881 11.604-19.355 25.994-19.45 36.75-.037 4.047 1.255 7.58 4.354 10.256 4.46 3.854 9.374 5.213 14.264 5.221 7.146.01 14.242-2.873 19.798-5.096 9.357-3.742 112.79-48.659 112.79-48.659.998-.5.811-1.123-.438-.812-.504.126-112.603 30.505-112.603 30.505-2.167.59-4.432.893-6.649.893-8.795 0-16.618-4.828-16.551-15.136.026-4.017 1.252-8.765 4.485-13.922z"/>
+                </svg>
+                <span class="pc3d-led" aria-hidden="true"></span>
               </div>
             </div>
-            <div class="v-keyboard" id="vKeyboard" aria-hidden="true">
-              <div class="v-key-row"><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key wide"></div></div>
-              <div class="v-key-row"><div class="v-key wide"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key"></div><div class="v-key wide"></div></div>
-              <div class="v-key-row"><div class="v-key wide"></div><div class="v-key"></div><div class="v-key space"></div><div class="v-key"></div><div class="v-key wide"></div></div>
+
+            <!-- 3D Aluminum Stand -->
+            <div class="pc3d-stand-neck" aria-hidden="true"></div>
+            <div class="pc3d-stand-base" aria-hidden="true"></div>
+
+            <!-- 3D Keyboard & Mouse -->
+            <div class="pc3d-desk-row" aria-hidden="true">
+              <div class="pc3d-keyboard">
+                <div class="pc3d-krow"><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k w2"></div></div>
+                <div class="pc3d-krow"><div class="pc3d-k w2"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k"></div><div class="pc3d-k w2 accent"></div></div>
+                <div class="pc3d-krow"><div class="pc3d-k w2"></div><div class="pc3d-k"></div><div class="pc3d-k sp"></div><div class="pc3d-k"></div><div class="pc3d-k w2"></div></div>
+              </div>
+              <div class="pc3d-mouse"></div>
             </div>
           </div>
         </div>
@@ -2200,61 +2662,32 @@ html, body {
     btn.addEventListener('click', () => showSlide(Number(btn.dataset.jump)));
   });
 
-  const vHardware = document.getElementById('vHardware');
-  const vTypedText = document.getElementById('vTypedText');
-  const vSideItems = Array.from(document.querySelectorAll('#vSideList .v-side-item'));
-  const vKeys = Array.from(document.querySelectorAll('#vKeyboard .v-key'));
+  // Slide 01 Live DSIS Payment Checkout Motion Graphic (static 3D computer — no mouse tilt)
+  const payCanvas = document.getElementById('payCanvas');
+  const payPills = Array.from(document.querySelectorAll('#payStepNav .pay-step-pill'));
+  let payStage = 0;
+  let payTimer = null;
 
-  const V_SCRIPTS = [
-    { side: 0, text: '매장에 사이즈가 없어도 온라인 재고 422종을 바로 주문합니다.' },
-    { side: 1, text: 'FinPay 연결 확인부터 영수증 발급까지 11단계로 진행합니다.' },
-    { side: 2, text: '판매 불가·보이드·배송지·반품 4가지를 결제 전에 먼저 막습니다.' },
-    { side: 3, text: 'NIKE MEMBER라면 365일 언제든 매장에서 주문할 수 있습니다.' }
-  ];
-
-  if (vTypedText) {
-    if (reduceMotion) {
-      vTypedText.textContent = V_SCRIPTS[0].text;
-    } else {
-      let msgIdx = 0, charIdx = 0, pauseTicks = 0;
-      setInterval(() => {
-        if (cur !== 0) return;
-        const item = V_SCRIPTS[msgIdx];
-        vSideItems.forEach((el, i) => el.classList.toggle('on', i === item.side));
-        if (charIdx <= item.text.length) {
-          vTypedText.textContent = item.text.slice(0, charIdx);
-          if (vKeys.length) {
-            const k = vKeys[(charIdx * 7) % vKeys.length];
-            k.classList.add('pressed');
-            setTimeout(() => k.classList.remove('pressed'), 95);
-          }
-          charIdx++;
-        } else {
-          pauseTicks++;
-          if (pauseTicks > 26) {
-            pauseTicks = 0;
-            charIdx = 0;
-            msgIdx = (msgIdx + 1) % V_SCRIPTS.length;
-          }
-        }
-      }, 65);
-    }
+  function setPayStage(idx) {
+    payStage = ((idx % 4) + 4) % 4;
+    if (payCanvas) payCanvas.dataset.pay = String(payStage);
+    payPills.forEach((p, i) => p.classList.toggle('on', i === payStage));
   }
-
-  if (vHardware) {
-    stage.addEventListener('pointermove', (e) => {
-      if (reduceMotion || cur !== 0) return;
-      const rect = stage.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      vHardware.classList.add('tracking');
-      vHardware.style.transform = `rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg)`;
-    });
-    stage.addEventListener('pointerleave', () => {
-      vHardware.classList.remove('tracking');
-      vHardware.style.transform = '';
-    });
+  function startPayLoop() {
+    if (payTimer) clearInterval(payTimer);
+    if (reduceMotion) { setPayStage(1); return; }
+    payTimer = setInterval(() => {
+      if (cur === 0) setPayStage(payStage + 1);
+    }, 2800);
   }
+  payPills.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setPayStage(Number(btn.dataset.pstep));
+      startPayLoop();
+    });
+  });
+  setPayStage(0);
+  startPayLoop();
 
   applyHash();
 })();
