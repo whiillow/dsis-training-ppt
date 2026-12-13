@@ -881,8 +881,8 @@ html, body {
   font-weight: 900 !important;
   color: #111111 !important;
 }
-.s1-v-kr-lead { font-size: 36px !important; font-weight: 800 !important; margin-top: 24px !important; line-height: 1.38 !important; color: #111111 !important; }
-.s1-v-kr-sub { font-size: 27px !important; font-weight: 500 !important; margin-top: 10px !important; line-height: 1.5 !important; color: #525252 !important; max-width: 660px !important; }
+.s1-v-kr-lead { font-size: 33px !important; font-weight: 800 !important; margin-top: 24px !important; line-height: 1.38 !important; letter-spacing: -0.028em !important; color: #111111 !important; white-space: nowrap; }
+.s1-v-kr-sub { font-size: 25px !important; font-weight: 500 !important; margin-top: 10px !important; line-height: 1.48 !important; letter-spacing: -0.022em !important; color: #525252 !important; max-width: none !important; white-space: nowrap; }
 .s1-v-cta-row { margin-top: 32px !important; }
 .s1-v-cta { background: #111111 !important; color: #FFFFFF !important; border-radius: 999px !important; padding: 18px 38px !important; font-size: 26px !important; font-weight: 700 !important; }
 .s1-v-cta:hover { background: #FA5400 !important; }
@@ -897,27 +897,27 @@ html, body {
 .sh { left: 120px; top: 64px; right: 120px; }
 .sh-meta { font-size: 22px; padding-bottom: 14px; margin-bottom: 22px; color: #525252; border-bottom-color: #E5E5E5; }
 .sh-title { font-size: 94px; line-height: 1.1; letter-spacing: -0.032em; color: #111111; }
-.sh-sub { margin-top: 14px; font-size: 33px; font-weight: 500; line-height: 1.46; letter-spacing: -0.018em; color: #4A4A4A; }
+.sh-sub { margin-top: 14px; font-size: 31px; font-weight: 500; line-height: 1.45; letter-spacing: -0.024em; color: #4A4A4A; }
 
-/* Slide 02 balanced grid (TV legible + exact 520px fixed height in BEFORE & AFTER) */
-.s2-body { left: 120px; right: 120px; top: 348px; bottom: 96px; grid-template-columns: 716px 1fr; gap: 64px; align-items: center; }
+/* Slide 02 balanced grid (single-line quotes + exact 520px fixed height in BEFORE & AFTER) */
+.s2-body { left: 120px; right: 120px; top: 348px; bottom: 96px; grid-template-columns: 760px 1fr; gap: 48px; align-items: center; }
 .s2-toggle-bar { height: 60px; margin-bottom: 22px; align-items: stretch; }
 .s2-btn { background: #F5F5F5; border-color: #DCDCDC; color: #525252; font-size: 24px; font-weight: 700; padding: 0 32px; border-radius: 999px; }
 .s2-btn.active { background: #111111; color: #FFFFFF; border-color: #111111; }
 .s2-card {
   height: 438px; min-height: 438px; max-height: 438px;
-  padding: 40px 44px; overflow: hidden;
+  padding: 40px 40px; overflow: hidden;
   background: #F5F5F5; border: 1px solid #E5E5E5; border-left: 6px solid #111111;
 }
 .s2-card.after { border-left-color: #FA5400; background: #FFFFFF; box-shadow: 0 12px 32px rgba(17,17,17,0.06); }
-.s2-state-label { font-size: 22px; font-weight: 700; margin-bottom: 18px; color: #525252; }
-.s2-quote { font-size: 44px; font-weight: 800; line-height: 1.32; letter-spacing: -0.025em; margin-bottom: 20px; color: #111111; }
-.s2-desc { font-size: 29px; font-weight: 500; line-height: 1.5; letter-spacing: -0.015em; color: #4A4A4A; }
+.s2-state-label { font-size: 22px; font-weight: 700; margin-bottom: 22px; color: #525252; }
+.s2-quote { font-size: 32px; font-weight: 800; line-height: 1.35; letter-spacing: -0.032em; margin-bottom: 22px; color: #111111; white-space: nowrap; }
+.s2-desc { font-size: 24px; font-weight: 500; line-height: 1.5; letter-spacing: -0.026em; color: #4A4A4A; white-space: nowrap; }
 
 /* Slide 02 BEFORE / AFTER interactive retail scene comparison */
 .s2-tablet {
   position: relative;
-  width: 900px; height: 520px;
+  width: 872px; height: 520px;
   background: #F5F5F5;
   border-radius: 20px;
   padding: 0;
@@ -959,18 +959,18 @@ html, body {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
   padding: 28px 24px 18px;
   background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,0.78) 100%);
-  color: #FFFFFF; font-size: 23px; font-weight: 700;
-  display: flex; justify-content: space-between; align-items: center;
+  color: #FFFFFF; font-size: 21px; font-weight: 700; letter-spacing: -0.02em;
+  display: flex; justify-content: space-between; align-items: center; white-space: nowrap;
 }
 .s2-scene-cap small {
-  font-family: var(--font-meta); font-size: 15px; font-weight: 600;
-  color: rgba(255,255,255,0.88); letter-spacing: 0.04em;
+  font-family: var(--font-meta); font-size: 14px; font-weight: 600;
+  color: rgba(255,255,255,0.88); letter-spacing: 0.03em;
 }
 
-/* Slide 03: locked geometry + buttery smooth spotlight on Card 3 (TV legible + Nike palette) */
-.s3-body { left: 120px; right: 120px; top: 348px; bottom: 96px; grid-template-columns: 0.96fr 1.08fr; gap: 72px; align-items: center; }
+/* Slide 03: locked geometry + buttery smooth spotlight on Card 3 (single-line polished + Nike palette) */
+.s3-body { left: 120px; right: 120px; top: 348px; bottom: 96px; grid-template-columns: 0.96fr 1.04fr; gap: 64px; align-items: center; }
 .s3-stat-box { border-top: 3px solid #111111; padding-top: 36px; }
-.s3-stat-cap { margin-top: 24px; font-size: 38px; font-weight: 800; line-height: 1.44; letter-spacing: -0.022em; color: #111111; }
+.s3-stat-cap { margin-top: 24px; font-size: 31px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: #111111; white-space: nowrap; }
 .s3-right { display: flex; flex-direction: column; gap: 22px; }
 .s3-block {
   position: relative;
@@ -1038,7 +1038,7 @@ html, body {
 }
 .sj-kicker .page-num { color: #525252; font-weight: 400; }
 .sj-title { font-size: 94px; line-height: 1.1; letter-spacing: -0.032em; color: #111111; }
-.sj-sub { margin-top: 12px; font-size: 32px; font-weight: 500; line-height: 1.46; letter-spacing: -0.018em; color: #4A4A4A; }
+.sj-sub { margin-top: 12px; font-size: 30px; font-weight: 500; line-height: 1.44; letter-spacing: -0.024em; color: #4A4A4A; white-space: nowrap; }
 
 .sj-flow-wrap { left: 120px; top: 374px; width: 1080px; }
 .sj-path-svg { width: 1080px; }
@@ -1071,8 +1071,8 @@ html, body {
 }
 .sj-confirm-subcount { font-family: var(--font-meta); font-size: 21px; font-weight: 600; color: #525252; }
 .sj-confirm-text {
-  font-size: 38px; font-weight: 800; line-height: 1.44; letter-spacing: -0.026em;
-  color: #111111; word-break: keep-all;
+  font-size: 34px; font-weight: 800; line-height: 1.42; letter-spacing: -0.03em;
+  color: #111111; word-break: keep-all; white-space: nowrap;
 }
 .sj-device-meta { font-size: 23px; color: #525252; }
 .sj-device-meta .badge { color: #111111; font-weight: 700; }
@@ -1201,39 +1201,47 @@ html, body {
 .s7-num { font-size: 42px; color: #525252; }
 .s7-title { font-size: 42px; font-weight: 800; letter-spacing: -0.025em; color: #111111; }
 .s7-stars { font-size: 24px; color: #111111; }
-.s7-summary { font-size: 30px; font-weight: 500; line-height: 1.48; letter-spacing: -0.018em; margin-top: 10px; color: #4A4A4A; }
-.s7-back .s7-summary { font-size: 34px; font-weight: 700; line-height: 1.46; color: #FFFFFF; }
+.s7-summary { font-size: 27px; font-weight: 500; line-height: 1.48; letter-spacing: -0.026em; margin-top: 12px; color: #4A4A4A; white-space: nowrap; }
+.s7-back .s7-summary { font-size: 28px; font-weight: 700; line-height: 1.52; letter-spacing: -0.026em; color: #FFFFFF; white-space: normal; }
 .s7-hint { font-size: 22px; font-weight: 600; color: #111111; border-top-color: #DCDCDC; }
 
-/* Slide 07 (Tip! 295mm+) TV-ready sizing & Nike palette */
+/* Slide 07 (Tip! 295mm+) Single-Line STEP Cards + Pure White Matched Air Force 1 Video Backdrop */
 #slide7 .s4-header { position: absolute; left: 120px; top: 64px; width: 1080px; }
 #slide7 .sj-kicker { font-size: 22px; padding-bottom: 14px; margin-bottom: 16px; }
 #slide7 .sj-title { font-size: 92px; line-height: 1.06; }
-#slide7 .sj-sub { margin-top: 10px; font-size: 31px; }
+#slide7 .sj-sub { margin-top: 10px; font-size: 30px; letter-spacing: -0.024em; white-space: nowrap; }
 #slide7 .s11-left { left: 120px; width: 1080px; top: 360px; bottom: 96px; }
 #slide7 .s11-date-tag { font-size: 22px; color: #525252; }
-#slide7 .s11-mid-grid { grid-template-columns: 510px 1fr; gap: 36px; }
-#slide7 .s11-shoe-stage { width: 510px; height: 310px; }
+#slide7 .s11-mid-grid { grid-template-columns: 440px 1fr; gap: 32px; align-items: center; }
+#slide7 .s11-shoe-stage {
+  width: 440px; height: 300px; background: #FFFFFF;
+}
+/* Lift warm #F5F4EB baked video background seamlessly to exact Nike Pure White #FFFFFF */
+#slide7 .s11-shoe-video {
+  filter: brightness(1.065) contrast(1.08) saturate(0.92);
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 54%, #000 50%, transparent 92%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 54%, #000 50%, transparent 92%);
+}
 #slide7 .s11-guide { gap: 14px; }
-#slide7 .s11-guide-card { background: #F5F5F5; border-color: #E5E5E5; padding: 18px 22px; }
+#slide7 .s11-guide-card { background: #F5F5F5; border-color: #E5E5E5; padding: 20px 24px; }
 #slide7 .s11-guide-card.active { background: #FFFFFF; border-color: #111111; border-left: 5px solid #FA5400; }
-#slide7 .s11-guide-step { font-size: 19px; color: #525252; }
-#slide7 .s11-guide-txt { font-size: 25px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #4A4A4A; }
+#slide7 .s11-guide-step { font-size: 18px; color: #525252; margin-bottom: 6px; }
+#slide7 .s11-guide-txt { font-size: 21.5px; font-weight: 700; line-height: 1.38; letter-spacing: -0.032em; color: #4A4A4A; white-space: nowrap; }
 #slide7 .s11-guide-card.active .s11-guide-txt { color: #111111; }
-#slide7 .s11-footnote { font-size: 22px; color: #525252; border-top-color: #E5E5E5; }
+#slide7 .s11-footnote { font-size: 21px; letter-spacing: -0.02em; color: #525252; border-top-color: #E5E5E5; white-space: nowrap; }
 
-/* Slide 08 (리마인드 · Checklist + Slide-1-Style 3D Studio Terminal) */
+/* Slide 08 (리마인드 · Checklist + Slide-1-Style 3D Studio Terminal, clean single-line text) */
 #slide8 .sh { position: absolute; left: 120px; top: 64px; right: 120px; }
 #slide8 .sh-meta { font-size: 22px; padding-bottom: 14px; margin-bottom: 16px; }
 #slide8 .sh-title { font-size: 92px; line-height: 1.06; }
-#slide8 .s12-body { left: 120px; right: 120px; top: 344px; bottom: 96px; grid-template-columns: 1fr 600px; gap: 60px; align-items: stretch; }
+#slide8 .s12-body { left: 120px; right: 120px; top: 344px; bottom: 96px; grid-template-columns: 1fr 620px; gap: 56px; align-items: stretch; }
 #slide8 .s12-checks { gap: 20px; justify-content: center; }
 #slide8 .s12-item {
-  background: #F5F5F5; border-color: #E5E5E5; padding: 28px 32px; gap: 22px;
+  background: #F5F5F5; border-color: #E5E5E5; padding: 28px 32px; gap: 20px; align-items: center;
 }
 #slide8 .s12-item.checked { background: #FFFFFF; border-color: #111111; border-left: 6px solid #FA5400; box-shadow: 0 8px 24px rgba(17,17,17,0.05); }
-#slide8 .s12-box { width: 36px; height: 36px; font-size: 22px; margin-top: 4px; }
-#slide8 .s12-text { font-size: 30px; font-weight: 700; line-height: 1.42; letter-spacing: -0.022em; color: #525252; }
+#slide8 .s12-box { width: 36px; height: 36px; font-size: 22px; margin-top: 0; }
+#slide8 .s12-text { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.028em; color: #525252; white-space: nowrap; }
 #slide8 .s12-item.checked .s12-text { color: #111111; }
 
 #slide8 .s12-status-card { height: auto; flex: 1; padding: 18px 0 12px; border-top: 4px solid #CF1322; }
@@ -1242,10 +1250,10 @@ html, body {
 #slide8 .s12-st-badge { font-size: 19px; padding: 7px 16px; border-radius: 999px; }
 #slide8 .s12-st-count { font-size: 22px; color: #111111; }
 #slide8 .s12-st-visual { height: 355px; margin: 12px 0; perspective: 1400px; }
-#slide8 .s12-st-title { font-size: 32px; font-weight: 800; color: #111111; letter-spacing: -0.022em; }
-#slide8 .s12-st-sub { font-size: 24px; font-weight: 500; color: #525252; margin-top: 6px; }
+#slide8 .s12-st-title { font-size: 31px; font-weight: 800; color: #111111; letter-spacing: -0.026em; white-space: nowrap; }
+#slide8 .s12-st-sub { font-size: 22.5px; font-weight: 500; color: #525252; margin-top: 8px; letter-spacing: -0.026em; white-space: nowrap; }
 #slide8 .s12-closing { border-top: 2px solid #111111; padding-top: 18px; }
-#slide8 .s12-closing-quote { font-size: 28px; font-weight: 800; color: #111111; letter-spacing: -0.02em; }
+#slide8 .s12-closing-quote { font-size: 24.5px; font-weight: 800; color: #111111; letter-spacing: -0.03em; white-space: nowrap; }
 
 /* Slide 08 3D Studio NPOS Monitor (Exact Visual Twin of Slide 01 3D Computer!) */
 .s8-pc3d {
@@ -2322,7 +2330,7 @@ html, body {
             <div class="s7-face s7-back">
               <div>
                 <div class="s7-top"><span><span class="s7-num">01</span><span class="s7-title">판매 불가 예방</span></span><span class="s7-stars">ACTION</span></div>
-                <p class="s7-summary">DSIS 주문 불가 품목입니다. 고객 안내 전 카테고리 여부를 먼저 확인합니다.</p>
+                <p class="s7-summary">DSIS 주문 불가 품목입니다.<br>고객 안내 전 카테고리 여부를 먼저 확인합니다.</p>
               </div>
               <div class="s7-hint"><span>클릭해 원인 다시 보기</span><span>↺</span></div>
             </div>
@@ -2340,7 +2348,7 @@ html, body {
             <div class="s7-face s7-back">
               <div>
                 <div class="s7-top"><span><span class="s7-num">02</span><span class="s7-title">보이드 예방</span></span><span class="s7-stars">ACTION</span></div>
-                <p class="s7-summary">항상 장바구니를 비우고 시작합니다. 주문 전 빈 장바구니 유지가 원칙입니다.</p>
+                <p class="s7-summary">항상 장바구니를 비우고 시작합니다.<br>주문 전 빈 장바구니 유지가 원칙입니다.</p>
               </div>
               <div class="s7-hint"><span>클릭해 원인 다시 보기</span><span>↺</span></div>
             </div>
