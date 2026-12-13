@@ -1066,11 +1066,26 @@ html, body {
 }
 .title-accent-badge::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: #FFFDF0;
   flex-shrink: 0;
+  animation: badgeLightBlink 1.15s ease-in-out infinite;
+}
+@keyframes badgeLightBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1.18);
+    background: #FFFFFF;
+    box-shadow: 0 0 6px #FFFFFF, 0 0 14px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 240, 170, 0.9);
+  }
+  45%, 55% {
+    opacity: 0.22;
+    transform: scale(0.82);
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
 }
 /* Identical header vertical rhythm for Slide 7 (Tip!) & Slide 8 (리마인드) */
 #slide7 .s4-header { position: absolute; left: 120px; top: 68px; width: 980px; }
