@@ -3034,7 +3034,7 @@ html, body {
     '07 취소 · 반품 · A/S 기준 (1분): 공식 ASSIST SERVICE 리플렛 기준입니다. 취소는 배송 준비 전만(영수증+구매 매장, 익일 이후 Nike.com 가능), 반품은 매장 정책 기한 내(교환 불가 · 상품+영수증+모든 부속품 지참 구매 매장 방문 또는 Nike.com 신청 · 물류·타매장 약 5~8영업일), A/S 수선은 가까운 매장/불량 반품은 구매 매장 접수, 고객센터 080-022-0182(#1번, 9~20시)로 안내합니다.',
     '08 Tip! 295mm+ 빅사이즈 (45초): 매장 미비치 빅사이즈도 온라인 422종을 앱 바코드로 주문할 수 있습니다.',
     '09 리마인드 · 누르기 전 3초 확인 (30초): 결제 버튼 누르기 전 4가지 체크리스트를 함께 확인합니다.',
-    '10 감사합니다 (15초): 슬라이드 진입 약 2초 뒤 나이키 스우시 로고가 서서히 나타나고, 이어서 약 3초 뒤 감사 인사가 이어지며 교육을 마무리합니다.'
+    '10 감사합니다 (15초): 슬라이드 진입 약 0.4초 뒤 나이키 스우시 로고가 서서히 나타나고, 이어서 약 1초 뒤(1.4초) 감사 인사가 이어지며 교육을 마무리합니다.'
   ];
 
   let cur = 0; // 0..9
@@ -3287,8 +3287,8 @@ html, body {
       finaleSlide.classList.add('finale-swoosh', 'finale-thanks');
       return;
     }
-    const t1 = setTimeout(() => finaleSlide.classList.add('finale-swoosh'), 2000);
-    const t2 = setTimeout(() => finaleSlide.classList.add('finale-thanks'), 5000);
+    const t1 = setTimeout(() => finaleSlide.classList.add('finale-swoosh'), 400);
+    const t2 = setTimeout(() => finaleSlide.classList.add('finale-thanks'), 1400);
     finaleTimers.push(t1, t2);
   }
 
