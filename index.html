@@ -286,14 +286,68 @@ html, body {
 .s7-back .s7-stars { color: var(--accent); }
 .s7-summary { font-size: 26px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 .s7-back .s7-summary { color: var(--white); font-weight: 600; font-size: 28px; }
-.s7-policy { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 0; }
-.s7-ptile { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 6px 11px; display: flex; flex-direction: column; gap: 1px; }
-.s7-pk { font-family: var(--font-meta); font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; line-height: 1.1; }
-.s7-pv { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.18; letter-spacing: -0.02em; word-break: keep-all; }
-.s7-ps { font-size: 12px; font-weight: 500; color: #C2C2BD; line-height: 1.18; word-break: keep-all; }
-.s7-card.s7-policy-card .s7-back { padding: 26px 36px 24px; }
-.s7-card.s7-policy-card .s7-back .s7-top { margin-bottom: 6px; }
-.s7-card.s7-policy-card .s7-back .s7-hint { margin-top: 8px; padding-top: 10px; }
+.s7-jump-link {
+  color: var(--accent); font-weight: 700; cursor: pointer;
+  padding: 2px 0; transition: opacity 200ms var(--ease);
+}
+.s7-jump-link:hover { opacity: 0.78; }
+.s7-back .s7-hint-split { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+
+/* ================= SLIDE 07 (NEW): ASSIST SERVICE POLICY (CLEAN 3-COL EDITORIAL) ================= */
+#slide6Policy .sh { position: absolute; left: 120px; top: 68px; right: 120px; }
+#slide6Policy .sh-meta { font-size: 22px; padding-bottom: 14px; margin-bottom: 18px; }
+#slide6Policy .sh-title { font-size: 86px; line-height: 1.08; }
+#slide6Policy .sh-sub { margin-top: 12px; font-size: 28px; color: #525252; }
+.s6p-grid {
+  position: absolute; left: 120px; right: 120px; top: 344px; bottom: 196px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; align-content: start;
+}
+.s6p-col {
+  border-top: 5px solid var(--ink); padding-top: 26px;
+  display: flex; flex-direction: column;
+}
+.s6p-col.primary { border-top-color: var(--accent); }
+.s6p-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+.s6p-num {
+  font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: 1;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.s6p-col.primary .s6p-num { color: var(--accent); }
+.s6p-name { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.s6p-lead {
+  font-size: 31px; font-weight: 800; line-height: 1.32; letter-spacing: -0.028em;
+  color: var(--ink); word-break: keep-all; min-height: 84px; margin-bottom: 18px;
+}
+.s6p-col.primary .s6p-lead { color: var(--accent); }
+.s6p-list { list-style: none; display: flex; flex-direction: column; }
+.s6p-list li {
+  border-top: 1px solid #DCDAC7; padding: 20px 0;
+  font-size: 23.5px; font-weight: 500; line-height: 1.48; letter-spacing: -0.022em;
+  color: #2B2B29; word-break: keep-all;
+}
+.s6p-list li strong { font-weight: 800; color: var(--ink); }
+.s6p-note { display: block; margin-top: 4px; font-size: 19px; font-weight: 500; color: #6A6962; }
+.s6p-uline { border-bottom: 2.5px solid var(--crit); padding-bottom: 1px; }
+.s6p-cs {
+  position: absolute; left: 120px; right: 120px; bottom: 88px; height: 76px;
+  border-top: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.s6p-cs-left { display: flex; align-items: baseline; gap: 20px; }
+.s6p-cs-k {
+  font-family: var(--font-meta); font-size: 18px; font-weight: 700;
+  letter-spacing: 0.06em; color: #525252;
+}
+.s6p-cs-tel {
+  font-family: var(--font-display); font-weight: 900; font-size: 31px;
+  letter-spacing: 0.02em; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.s6p-cs-right { display: flex; align-items: baseline; gap: 18px; font-size: 21px; color: #525252; }
+.s6p-cs-right strong { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.s6p-cs-sep { color: #C5C3B2; }
+.s6p-cs-caveat {
+  font-family: var(--font-meta); font-size: 15px; color: #6A6962; margin-left: 8px;
+}
 .s7-hint {
   margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
   font-family: var(--font-meta); font-size: 20px; color: var(--ink);
@@ -2239,7 +2293,7 @@ html, body {
           </svg>
           <span class="tag">O2O FIELD MANUAL</span>
         </div>
-        <span>01 / 09</span>
+        <span>01 / 10</span>
       </div>
 
       <div class="s1-variant">
@@ -2255,7 +2309,7 @@ html, body {
             <button type="button" class="s1-v-agenda-item" data-jump="1"><span class="s1-v-agenda-left"><span class="s1-v-agenda-num">01</span><span class="s1-v-agenda-label">DSIS 란?</span></span><span class="s1-v-agenda-go">→</span></button>
             <button type="button" class="s1-v-agenda-item" data-jump="3"><span class="s1-v-agenda-left"><span class="s1-v-agenda-num">02</span><span class="s1-v-agenda-label">하는 방법 (1–11)</span></span><span class="s1-v-agenda-go">→</span></button>
             <button type="button" class="s1-v-agenda-item" data-jump="5"><span class="s1-v-agenda-left"><span class="s1-v-agenda-num">03</span><span class="s1-v-agenda-label">결제 전에 막아야 하는 4가지</span></span><span class="s1-v-agenda-go">→</span></button>
-            <button type="button" class="s1-v-agenda-item" data-jump="6"><span class="s1-v-agenda-left"><span class="s1-v-agenda-num">04</span><span class="s1-v-agenda-label">295mm+ 빅사이즈 · 리마인드</span></span><span class="s1-v-agenda-go">→</span></button>
+            <button type="button" class="s1-v-agenda-item" data-jump="7"><span class="s1-v-agenda-left"><span class="s1-v-agenda-num">04</span><span class="s1-v-agenda-label">295mm+ 빅사이즈 · 리마인드</span></span><span class="s1-v-agenda-go">→</span></button>
           </nav>
         </div>
 
@@ -2396,7 +2450,7 @@ html, body {
     <!-- 02 WHY -->
     <section class="slide" id="slide2" aria-label="02 DSIS 란?">
       <header class="sh">
-        <div class="sh-meta"><span class="kicker">01 WHY &amp; WHAT</span><span>02 / 09</span></div>
+        <div class="sh-meta"><span class="kicker">01 WHY &amp; WHAT</span><span>02 / 10</span></div>
         <h2 class="sh-title reveal d1">DSIS 란?</h2>
         <p class="sh-sub reveal d2">Digital Sales In Store 의 준말로, 매장에서 온라인 주문을 진행하고 집으로 배송 해주는 서비스.</p>
       </header>
@@ -2473,7 +2527,7 @@ html, body {
     <!-- 03 WHAT 365 -->
     <section class="slide" id="slide3" aria-label="03 Member">
       <header class="sh">
-        <div class="sh-meta"><span class="kicker">01 WHY &amp; WHAT</span><span>03 / 09</span></div>
+        <div class="sh-meta"><span class="kicker">01 WHY &amp; WHAT</span><span>03 / 10</span></div>
         <h2 class="sh-title reveal d1">Member</h2>
         <p class="sh-sub reveal d2">Online To Offline · NIKE MEMBER에게 365일 제공</p>
       </header>
@@ -2519,7 +2573,7 @@ html, body {
     <!-- 04 HOW 1-6 -->
     <section class="slide" id="slide4" aria-label="04 하는 방법 (1-6)">
       <header class="sj-header">
-        <div class="sj-kicker reveal d1"><span>02 HOW 1–6</span><span class="page-num">04 / 09</span></div>
+        <div class="sj-kicker reveal d1"><span>02 HOW 1–6</span><span class="page-num">04 / 10</span></div>
         <h2 class="sj-title reveal d2">하는 방법</h2>
         <p class="sj-sub reveal d2">FinPay 연결 확인부터 배송지 확인까지 순서대로 진행합니다</p>
       </header>
@@ -2567,7 +2621,7 @@ html, body {
     <!-- 05 HOW 7-11 -->
     <section class="slide" id="slide5" aria-label="05 하는 방법 (7-11)">
       <header class="sj-header">
-        <div class="sj-kicker reveal d1"><span>02 HOW 7–11</span><span class="page-num">05 / 09</span></div>
+        <div class="sj-kicker reveal d1"><span>02 HOW 7–11</span><span class="page-num">05 / 10</span></div>
         <h2 class="sj-title reveal d2">하는 방법</h2>
         <p class="sj-sub reveal d2">결제하기부터 영수증 발급까지 마무리 단계입니다</p>
       </header>
@@ -2631,7 +2685,7 @@ html, body {
     <!-- 06 PRE-PAYMENT ISSUE -->
     <section class="slide" id="slide6" aria-label="06 결제 전에 막아야 하는 4가지">
       <header class="sh">
-        <div class="sh-meta"><span class="kicker">03 ISSUE</span><span>06 / 09</span></div>
+        <div class="sh-meta"><span class="kicker">03 ISSUE</span><span>06 / 10</span></div>
         <h2 class="sh-title reveal d1">결제 전에 막아야 하는 4가지</h2>
         <p class="sh-sub reveal d2">판매 불가 · 보이드 · 배송지 · 반품 (교환은 불가합니다)</p>
       </header>
@@ -2690,36 +2744,80 @@ html, body {
             </div>
           </div>
         </button>
-        <button type="button" class="s7-card s7-policy-card reveal d4" aria-pressed="false">
+        <button type="button" class="s7-card reveal d4" aria-pressed="false">
           <div class="s7-inner">
             <div class="s7-face s7-front">
               <div>
-                <div class="s7-top"><span><span class="s7-num">04</span><span class="s7-title">반품 안내</span></span><span class="s7-stars">★☆☆☆☆</span></div>
-                <p class="s7-summary">DSIS 주문 건의 교환 요청 혼선</p>
+                <div class="s7-top"><span><span class="s7-num">04</span><span class="s7-title">취소 · 반품 안내</span></span><span class="s7-stars">★☆☆☆☆</span></div>
+                <p class="s7-summary">DSIS 주문 건의 취소·반품·교환 기준 혼선</p>
               </div>
               <div class="s7-hint"><span>예방 액션 보기</span><span>→</span></div>
             </div>
             <div class="s7-face s7-back">
               <div>
-                <div class="s7-top"><span><span class="s7-num">04</span><span class="s7-title">반품 기준 안내</span></span><span class="s7-stars">ACTION</span></div>
-                <div class="s7-policy">
-                  <div class="s7-ptile"><span class="s7-pk">취소</span><span class="s7-pv">배송 준비 전만</span><span class="s7-ps">매장+영수증 · 익일 앱</span></div>
-                  <div class="s7-ptile"><span class="s7-pk">반품 · 교환</span><span class="s7-pv">기한 내 반품</span><span class="s7-ps">교환 불가 · 구매 매장</span></div>
-                  <div class="s7-ptile"><span class="s7-pk">지참 · 처리</span><span class="s7-pv">상품·영수증·부속품</span><span class="s7-ps">물류·타매장 5~8영업일</span></div>
-                  <div class="s7-ptile"><span class="s7-pk">A/S · 문의</span><span class="s7-pv">080-022-0182 #1</span><span class="s7-ps">9~20시 · 하자는 구매 매장</span></div>
-                </div>
+                <div class="s7-top"><span><span class="s7-num">04</span><span class="s7-title">취소 · 반품 안내</span></span><span class="s7-stars">ACTION</span></div>
+                <p class="s7-summary">배송 준비 전 취소 · 기한 내 반품 가능 (교환 불가)<br>반품 시 상품·영수증·부속품 전부 지참</p>
               </div>
-              <div class="s7-hint"><span>클릭해 원인 다시 보기</span><span>↺</span></div>
+              <div class="s7-hint s7-hint-split"><span>클릭해 원인 다시 보기 ↺</span><span class="s7-jump-link" id="jumpPolicyBtn" role="link" tabindex="0">상세 기준 다음 장 →</span></div>
             </div>
           </div>
         </button>
       </div>
     </section>
 
+    <!-- 07 ASSIST SERVICE POLICY -->
+    <section class="slide" id="slide6Policy" aria-label="07 취소 · 반품 · A/S 기준">
+      <header class="sh">
+        <div class="sh-meta"><span class="kicker">03 ISSUE · ASSIST SERVICE</span><span>07 / 10</span></div>
+        <h2 class="sh-title reveal d1">취소 · 반품 · A/S 기준</h2>
+        <p class="sh-sub reveal d2">공식 리플렛 안내 기준 · 교환은 불가합니다</p>
+      </header>
+      <div class="s6p-grid">
+        <div class="s6p-col reveal d2">
+          <div class="s6p-head"><span class="s6p-num">01</span><h3 class="s6p-name">주문 취소</h3></div>
+          <p class="s6p-lead">배송 준비 전까지만<br>취소 가능합니다</p>
+          <ul class="s6p-list">
+            <li>구매 영수증 지참 후 <strong>구매 매장 방문</strong></li>
+            <li>익일 이후엔 <strong>Nike.com 마이페이지</strong> 가능<span class="s6p-note">배송 준비가 시작되지 않은 경우에 한함</span></li>
+            <li>배송 준비 시작 후엔 수령 뒤 <strong>정책 기한 내 반품</strong></li>
+          </ul>
+        </div>
+        <div class="s6p-col primary reveal d3">
+          <div class="s6p-head"><span class="s6p-num">02</span><h3 class="s6p-name">반품 기준</h3></div>
+          <p class="s6p-lead">기한 내 반품만 가능<br>교환은 불가합니다</p>
+          <ul class="s6p-list">
+            <li>상품·영수증 지참 후 <strong class="s6p-uline">구매 매장 방문</strong><span class="s6p-note">Nike.com 마이페이지 직접 신청 가능</span></li>
+            <li><strong>모든 부속품</strong> 반드시 동봉<span class="s6p-note">라벨 · 신발 박스 · 포장 비닐 · 여분 단추 등</span></li>
+            <li>물류·타매장 발송 건 약 <strong>5~8영업일</strong><span class="s6p-note">접수 후 완료 기준 · 카드사 반영 시점 차이 가능</span></li>
+          </ul>
+        </div>
+        <div class="s6p-col reveal d4">
+          <div class="s6p-head"><span class="s6p-num">03</span><h3 class="s6p-name">A/S 접수</h3></div>
+          <p class="s6p-lead">수선은 가까운 매장,<br>불량 반품은 구매 매장</p>
+          <ul class="s6p-list">
+            <li>가까운 매장 의뢰 → <strong>소비자 상담실 회수</strong> 후 수선</li>
+            <li>보증 기간 · 하자 · 과실 여부에 따라 <strong>유상 가능</strong></li>
+            <li>불량·하자 반품은 <strong>구매 매장 방문 A/S 접수</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="s6p-cs reveal d4">
+        <div class="s6p-cs-left">
+          <span class="s6p-cs-k">NIKE 고객센터</span>
+          <span class="s6p-cs-tel">080-022-0182</span>
+        </div>
+        <div class="s6p-cs-right">
+          <span>안내 멘트 <strong>#1번</strong> 선택</span>
+          <span class="s6p-cs-sep">·</span>
+          <span>운영 시간 <strong>9AM ~ 8PM</strong> (월~일)</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 07 295mm+ BIGSIZE (Tip!) -->
-    <section class="slide" id="slide7" aria-label="07 Tip! 295mm+ 빅사이즈">
+    <section class="slide" id="slide7" aria-label="08 Tip! 295mm+ 빅사이즈">
       <header class="s4-header">
-        <div class="sj-kicker reveal d1"><span>04 BIG SIZE</span><span class="page-num">07 / 09</span></div>
+        <div class="sj-kicker reveal d1"><span>04 BIG SIZE</span><span class="page-num">08 / 10</span></div>
         <div class="title-badge-wrap reveal d2">
           <span class="title-accent-badge">Tip!</span>
           <h2 class="sj-title">295mm+ 빅사이즈</h2>
@@ -2784,9 +2882,9 @@ html, body {
     </section>
 
     <!-- 08 REMIND & 3-SEC CHECKLIST -->
-    <section class="slide" id="slide8" aria-label="08 리마인드 · 누르기 전 3초 확인">
+    <section class="slide" id="slide8" aria-label="09 리마인드 · 누르기 전 3초 확인">
       <header class="sh">
-        <div class="sh-meta"><span class="kicker">04 CHECKLIST</span><span>08 / 09</span></div>
+        <div class="sh-meta"><span class="kicker">04 CHECKLIST</span><span>09 / 10</span></div>
         <div class="title-badge-wrap reveal d1">
           <span class="title-accent-badge">리마인드</span>
           <h2 class="sh-title">누르기 전 3초 확인</h2>
@@ -2867,10 +2965,10 @@ html, body {
     </section>
 
     <!-- 09 THANK YOU FINALE (SLOW SWOOSH -> 3S -> SLOW 감사합니다) -->
-    <section class="slide s13" id="slide9" aria-label="09 감사합니다">
+    <section class="slide s13" id="slide9" aria-label="10 감사합니다">
       <div class="s13-meta">
         <span class="kicker">NIKE OWNED · O2O TRAINING</span>
-        <span>09 / 09</span>
+        <span>10 / 10</span>
       </div>
       <div class="s13-center">
         <svg class="s13-swoosh" viewBox="0 0 192.756 192.756" aria-label="Nike Swoosh">
@@ -2894,7 +2992,7 @@ html, body {
     <!-- HUD Controls -->
     <div class="hud">
       <button type="button" id="btnTimer" title="타이머 시작/정지 (T)">12:00</button>
-      <span id="hudCounter">01 / 09</span>
+      <span id="hudCounter">01 / 10</span>
       <button type="button" id="btnNotes" title="발표자 노트 (N)">N</button>
       <button type="button" id="btnPrev" aria-label="이전">←</button>
       <button type="button" id="btnNext" aria-label="다음">→</button>
@@ -2923,13 +3021,14 @@ html, body {
     '03 Member (45초): →키를 한 번 누르거나 3번째 카드에 마우스를 올리면 "구매 내역 확인 → 매장 방문 시 AS 접수 가능" 혜택이 강조됩니다.',
     '04 하는 방법 1–6 (2분): FinPay 연결 확인(3장)→Npos→제품 담기→멤버 링킹(3장)→배송지·이메일 작성(2장)→배송지 확인 순서로 →키를 눌러 시연합니다.',
     '05 하는 방법 7–11 (2분): 결제하기→카드 선택(2장)→카드 읽기→서명→나이키 영수증+환불 영수증까지 마무리합니다.',
-    '06 결제 전에 막아야 하는 4가지 (1분 30초): 판매 불가 제품, 보이드 이슈, 배송지 오류, 반품 안내(배송 준비 전 취소 · 매장 정책 기한 내 반품 · 교환 불가 · 모든 부속품 지참 구매 매장 방문/Nike.com 신청 · 물류·타매장 약 5~8영업일 · A/S 및 고객센터 080-022-0182 #1) 순으로 카드를 뒤집어 확인합니다.',
-    '07 Tip! 295mm+ 빅사이즈 (45초): 매장 미비치 빅사이즈도 온라인 422종을 앱 바코드로 주문할 수 있습니다.',
-    '08 리마인드 · 누르기 전 3초 확인 (30초): 결제 버튼 누르기 전 4가지 체크리스트를 함께 확인합니다.',
-    '09 감사합니다 (15초): 슬라이드 진입 약 2초 뒤 나이키 스우시 로고가 서서히 나타나고, 이어서 약 3초 뒤 감사 인사가 이어지며 교육을 마무리합니다.'
+    '06 결제 전에 막아야 하는 4가지 (1분): 판매 불가 제품, 보이드 이슈, 배송지 오류, 취소·반품 안내 순으로 카드를 뒤집어 핵심만 확인합니다. 상세 기준은 다음 장(07)에서 이어서 안내합니다.',
+    '07 취소 · 반품 · A/S 기준 (1분): 공식 ASSIST SERVICE 리플렛 기준입니다. 취소는 배송 준비 전만(영수증+구매 매장, 익일 이후 Nike.com 가능), 반품은 매장 정책 기한 내(교환 불가 · 상품+영수증+모든 부속품 지참 구매 매장 방문 또는 Nike.com 신청 · 물류·타매장 약 5~8영업일), A/S 수선은 가까운 매장/불량 반품은 구매 매장 접수, 고객센터 080-022-0182(#1번, 9~20시)로 안내합니다.',
+    '08 Tip! 295mm+ 빅사이즈 (45초): 매장 미비치 빅사이즈도 온라인 422종을 앱 바코드로 주문할 수 있습니다.',
+    '09 리마인드 · 누르기 전 3초 확인 (30초): 결제 버튼 누르기 전 4가지 체크리스트를 함께 확인합니다.',
+    '10 감사합니다 (15초): 슬라이드 진입 약 2초 뒤 나이키 스우시 로고가 서서히 나타나고, 이어서 약 3초 뒤 감사 인사가 이어지며 교육을 마무리합니다.'
   ];
 
-  let cur = 0; // 0..8
+  let cur = 0; // 0..9
   let s3Spotlight = false;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -3212,11 +3311,11 @@ html, body {
         activeMedia.classList.add('visible');
       }
     }
-    if (cur === 6) { runCountUp(document.getElementById('count422')); startS9Demo(); }
+    if (cur === 7) { runCountUp(document.getElementById('count422')); startS9Demo(); }
     else stopS9Demo();
-    if (cur === 7) startChecklistSequence();
+    if (cur === 8) startChecklistSequence();
     else clearChecklistTimers();
-    if (cur === 8) startFinaleSequence();
+    if (cur === 9) startFinaleSequence();
     else resetFinale();
   }
 
@@ -3301,6 +3400,12 @@ html, body {
   });
 
   // Slide 06 3D flip cards
+  const jumpPolicyBtn = document.getElementById('jumpPolicyBtn');
+  if (jumpPolicyBtn) {
+    const goPolicy = (e) => { e.stopPropagation(); e.preventDefault(); showSlide(6); };
+    jumpPolicyBtn.addEventListener('click', goPolicy);
+    jumpPolicyBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') goPolicy(e); });
+  }
   document.querySelectorAll('.s7-card').forEach(c => c.addEventListener('click', () => {
     const on = c.classList.toggle('flipped');
     c.setAttribute('aria-pressed', String(on));
