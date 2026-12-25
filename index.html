@@ -286,9 +286,14 @@ html, body {
 .s7-back .s7-stars { color: var(--accent); }
 .s7-summary { font-size: 26px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 .s7-back .s7-summary { color: var(--white); font-weight: 600; font-size: 28px; }
-.s7-policy { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-.s7-policy li { font-size: 17px; line-height: 1.38; color: #F4F4F1; word-break: keep-all; display: flex; gap: 8px; align-items: baseline; }
-.s7-policy b { flex: 0 0 44px; font-size: 15px; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.s7-policy { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 0; }
+.s7-ptile { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 6px 11px; display: flex; flex-direction: column; gap: 1px; }
+.s7-pk { font-family: var(--font-meta); font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; line-height: 1.1; }
+.s7-pv { font-size: 18px; font-weight: 800; color: #FFFFFF; line-height: 1.18; letter-spacing: -0.02em; word-break: keep-all; }
+.s7-ps { font-size: 12px; font-weight: 500; color: #C2C2BD; line-height: 1.18; word-break: keep-all; }
+.s7-card.s7-policy-card .s7-back { padding: 26px 36px 24px; }
+.s7-card.s7-policy-card .s7-back .s7-top { margin-bottom: 6px; }
+.s7-card.s7-policy-card .s7-back .s7-hint { margin-top: 8px; padding-top: 10px; }
 .s7-hint {
   margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
   font-family: var(--font-meta); font-size: 20px; color: var(--ink);
@@ -2685,7 +2690,7 @@ html, body {
             </div>
           </div>
         </button>
-        <button type="button" class="s7-card reveal d4" aria-pressed="false">
+        <button type="button" class="s7-card s7-policy-card reveal d4" aria-pressed="false">
           <div class="s7-inner">
             <div class="s7-face s7-front">
               <div>
@@ -2697,12 +2702,12 @@ html, body {
             <div class="s7-face s7-back">
               <div>
                 <div class="s7-top"><span><span class="s7-num">04</span><span class="s7-title">반품 기준 안내</span></span><span class="s7-stars">ACTION</span></div>
-                <ul class="s7-policy">
-                  <li><b>취소</b><span>배송 준비 시작 전 가능 · 영수증 지참 구매 매장 방문 (익일부터 Nike.com 마이페이지 가능)</span></li>
-                  <li><b>반품</b><span>취소 불가 시 수령 후 구매 매장 정책 기한 내 반품 · 교환 불가</span></li>
-                  <li><b>방법</b><span>상품·영수증·모든 부속품 지참 구매 매장 방문 · Nike.com 신청 (반품 완료 약 5~8영업일)</span></li>
-                  <li><b>A/S</b><span>가까운 매장(불량·하자 반품은 구매 매장) · 고객센터 080-022-0182 (#1, 9~20시)</span></li>
-                </ul>
+                <div class="s7-policy">
+                  <div class="s7-ptile"><span class="s7-pk">취소</span><span class="s7-pv">배송 준비 전만</span><span class="s7-ps">매장+영수증 · 익일 앱</span></div>
+                  <div class="s7-ptile"><span class="s7-pk">반품 · 교환</span><span class="s7-pv">기한 내 반품</span><span class="s7-ps">교환 불가 · 구매 매장</span></div>
+                  <div class="s7-ptile"><span class="s7-pk">지참 · 처리</span><span class="s7-pv">상품·영수증·부속품</span><span class="s7-ps">물류·타매장 5~8영업일</span></div>
+                  <div class="s7-ptile"><span class="s7-pk">A/S · 문의</span><span class="s7-pv">080-022-0182 #1</span><span class="s7-ps">9~20시 · 하자는 구매 매장</span></div>
+                </div>
               </div>
               <div class="s7-hint"><span>클릭해 원인 다시 보기</span><span>↺</span></div>
             </div>
