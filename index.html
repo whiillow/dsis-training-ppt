@@ -319,15 +319,21 @@ html, body {
   color: var(--ink); word-break: keep-all; min-height: 84px; margin-bottom: 18px;
 }
 .s6p-col.primary .s6p-lead { color: var(--accent); }
-.s6p-list { list-style: none; display: flex; flex-direction: column; }
+.s6p-list { list-style: none; display: grid; grid-template-rows: repeat(3, 114px); }
 .s6p-list li {
-  border-top: 1px solid #DCDAC7; padding: 20px 0;
-  font-size: 23.5px; font-weight: 500; line-height: 1.48; letter-spacing: -0.022em;
+  border-top: 1px solid #DCDAC7; padding: 20px 0 14px;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 7px;
+  font-size: 23px; font-weight: 500; line-height: 1.36; letter-spacing: -0.024em;
   color: #2B2B29; word-break: keep-all;
 }
+.s6p-main { display: block; white-space: nowrap; }
 .s6p-list li strong { font-weight: 800; color: var(--ink); }
-.s6p-note { display: block; margin-top: 4px; font-size: 19px; font-weight: 500; color: #6A6962; }
-.s6p-uline { border-bottom: 2.5px solid var(--crit); padding-bottom: 1px; }
+.s6p-note {
+  display: block; font-size: 18px; font-weight: 500; line-height: 1.35;
+  letter-spacing: -0.02em; color: #6A6962; white-space: nowrap;
+}
+.s6p-common { font-weight: 800; color: var(--ink); border-bottom: 2.5px solid var(--crit); padding-bottom: 1px; }
+.s6p-key { font-weight: 800; color: var(--accent); }
 .s6p-cs {
   position: absolute; left: 120px; right: 120px; bottom: 88px; height: 76px;
   border-top: 2px solid var(--ink);
@@ -2770,34 +2776,34 @@ html, body {
       <header class="sh">
         <div class="sh-meta"><span class="kicker">03 ISSUE · ASSIST SERVICE</span><span>07 / 10</span></div>
         <h2 class="sh-title reveal d1">취소 · 반품 · A/S 기준</h2>
-        <p class="sh-sub reveal d2">공식 리플렛 안내 기준 · 교환은 불가합니다</p>
+        <p class="sh-sub reveal d2">공식 리플렛 안내 기준 · <span style="border-bottom:2px solid #D91E18;padding-bottom:1px;color:#141413;font-weight:700;">빨간 밑줄 = 공통 방문 기준</span> · <span style="color:#FA5400;font-weight:700;">주황 = 핵심 조건</span></p>
       </header>
       <div class="s6p-grid">
         <div class="s6p-col reveal d2">
           <div class="s6p-head"><span class="s6p-num">01</span><h3 class="s6p-name">주문 취소</h3></div>
           <p class="s6p-lead">배송 준비 전까지만<br>취소 가능합니다</p>
           <ul class="s6p-list">
-            <li>구매 영수증 지참 후 <strong>구매 매장 방문</strong></li>
-            <li>익일 이후엔 <strong>Nike.com 마이페이지</strong> 가능<span class="s6p-note">배송 준비가 시작되지 않은 경우에 한함</span></li>
-            <li>배송 준비 시작 후엔 수령 뒤 <strong>정책 기한 내 반품</strong></li>
+            <li><span class="s6p-main">영수증 지참 · <span class="s6p-common">구매 매장 방문</span></span><span class="s6p-note">배송 준비가 시작되지 않은 경우에 한함</span></li>
+            <li><span class="s6p-main">익일 이후 <strong>Nike.com 마이페이지</strong></span><span class="s6p-note">배송 준비 시작 전 조건으로 취소 가능</span></li>
+            <li><span class="s6p-main">준비 시작 후 <span class="s6p-key">기한 내 반품</span></span><span class="s6p-note">상품 수령 후 구매 매장 정책 기한 내</span></li>
           </ul>
         </div>
         <div class="s6p-col primary reveal d3">
           <div class="s6p-head"><span class="s6p-num">02</span><h3 class="s6p-name">반품 기준</h3></div>
           <p class="s6p-lead">기한 내 반품만 가능<br>교환은 불가합니다</p>
           <ul class="s6p-list">
-            <li>상품·영수증 지참 후 <strong class="s6p-uline">구매 매장 방문</strong><span class="s6p-note">Nike.com 마이페이지 직접 신청 가능</span></li>
-            <li><strong>모든 부속품</strong> 반드시 동봉<span class="s6p-note">라벨 · 신발 박스 · 포장 비닐 · 여분 단추 등</span></li>
-            <li>물류·타매장 발송 건 약 <strong>5~8영업일</strong><span class="s6p-note">접수 후 완료 기준 · 카드사 반영 시점 차이 가능</span></li>
+            <li><span class="s6p-main">상품·영수증 · <span class="s6p-common">구매 매장 방문</span></span><span class="s6p-note">Nike.com 마이페이지 직접 신청 가능</span></li>
+            <li><span class="s6p-main"><span class="s6p-key">모든 부속품</span> 반드시 동봉</span><span class="s6p-note">라벨 · 신발 박스 · 포장 비닐 · 여분 단추 등</span></li>
+            <li><span class="s6p-main">물류·타매장 약 <span class="s6p-key">5~8영업일</span></span><span class="s6p-note">접수 후 완료 기준 · 카드사 반영 차이 가능</span></li>
           </ul>
         </div>
         <div class="s6p-col reveal d4">
           <div class="s6p-head"><span class="s6p-num">03</span><h3 class="s6p-name">A/S 접수</h3></div>
           <p class="s6p-lead">수선은 가까운 매장,<br>불량 반품은 구매 매장</p>
           <ul class="s6p-list">
-            <li>가까운 매장 의뢰 → <strong>소비자 상담실 회수</strong> 후 수선</li>
-            <li>보증 기간 · 하자 · 과실 여부에 따라 <strong>유상 가능</strong></li>
-            <li>불량·하자 반품은 <strong>구매 매장 방문 A/S 접수</strong></li>
+            <li><span class="s6p-main">수선 의뢰 · <strong>가까운 매장 방문</strong></span><span class="s6p-note">매장 접수 후 소비자 상담실 회수 · 수선</span></li>
+            <li><span class="s6p-main">조건에 따라 <span class="s6p-key">유상 수선 가능</span></span><span class="s6p-note">보증 기간 · 제품 하자 · 소비자 과실 기준</span></li>
+            <li><span class="s6p-main">불량·하자 반품 · <span class="s6p-common">구매 매장 방문</span></span><span class="s6p-note">구매 매장에서 A/S 신청 접수 진행</span></li>
           </ul>
         </div>
       </div>
